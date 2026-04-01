@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himachal Tour Packages</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#1457ff;
+      --dark:#101828;
+      --muted:#667085;
+      --border:#e5e7eb;
+      --soft:#f8fafc;
+      --orange:#f59e0b;
+      --pink:#ff5b61;
+      --gradient:linear-gradient(90deg,#f59e0b 0%, #ff5b61 100%);
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#fff;
+      color:var(--dark);
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .section-space{
+      padding:70px 0;
+    }
+
+    /* HERO */
+    .hero-banner{
+      position:relative;
+      min-height:420px;
+      background:
+        linear-gradient(rgba(19,16,39,.28), rgba(19,16,39,.45)),
+        url('images/himachal-banner.jpg') center center / cover no-repeat;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .hero-banner::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(83,51,101,.35) 0%, rgba(20,16,39,.35) 100%);
+      z-index:1;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      width:100%;
+    }
+
+    .hero-title{
+      text-align:center;
+      color:#fff;
+      font-size:clamp(42px, 6vw, 78px);
+      font-family:'Great Vibes', cursive;
+      line-height:1.1;
+      margin-bottom:18px;
+      text-shadow:0 8px 30px rgba(0,0,0,.15);
+    }
+
+    .quote-label{
+      color:#fff;
+      font-weight:700;
+      text-transform:uppercase;
+      font-size:14px;
+      letter-spacing:.4px;
+      margin-bottom:10px;
+      display:block;
+    }
+
+    .quote-form-wrap{
+      max-width:1340px;
+      margin:0 auto;
+      padding:0 16px;
+    }
+
+    .hero-form{
+      background:#fff;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 20px 55px rgba(0,0,0,.14);
+    }
+
+    .hero-form .form-col{
+      position:relative;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:0 18px;
+      min-height:60px;
+      border-right:1px solid #ddd;
+      background:#fff;
+    }
+
+    .hero-form .form-col i{
+      color:#111827;
+      font-size:22px;
+      flex-shrink:0;
+    }
+
+    .hero-form .form-control,
+    .hero-form .form-select{
+      border:none;
+      box-shadow:none !important;
+      padding-left:0;
+      padding-right:0;
+      height:60px;
+      font-size:18px;
+      color:#475467;
+      background:transparent;
+    }
+
+    .hero-form .btn-submit{
+      width:100%;
+      height:60px;
+      border:none;
+      color:#fff;
+      font-weight:700;
+      font-size:18px;
+      background:var(--gradient);
+      transition:.3s ease;
+    }
+
+    .hero-form .btn-submit:hover{
+      filter:brightness(.96);
+    }
+
+    /* breadcrumb */
+    .breadcrumb-bar{
+      background:#f3f4f6;
+      padding:14px 0;
+      border-bottom:1px solid #eceff3;
+    }
+
+    .custom-breadcrumb{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      font-size:14px;
+    }
+
+    .custom-breadcrumb li{
+      color:#475467;
+    }
+
+    .custom-breadcrumb li a{
+      color:var(--primary);
+      font-weight:500;
+    }
+
+    .custom-breadcrumb li.separator{
+      color:#98a2b3;
+    }
+
+    /* Why choose */
+    .why-title{
+      font-size:30px;
+      line-height:1.3;
+      font-weight:800;
+      margin:0;
+    }
+
+    .why-title .accent{
+      color:var(--primary);
+    }
+
+    .why-card{
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:#fff;
+      padding:34px 20px;
+      text-align:center;
+      height:100%;
+      transition:.3s ease;
+    }
+
+    .why-card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 20px 45px rgba(16,24,40,.08);
+    }
+
+    .why-icon{
+      width:82px;
+      height:82px;
+      border-radius:50%;
+      background:#f4f6f8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 18px;
+      color:var(--primary);
+      font-size:34px;
+    }
+
+    .why-card h6{
+      margin:0;
+      font-size:18px;
+      font-weight:800;
+      line-height:1.45;
+      text-transform:uppercase;
+    }
+
+    /* section heading */
+    .section-title{
+      font-size:42px;
+      font-weight:800;
+      margin-bottom:28px;
+      line-height:1.2;
+    }
+
+    .section-title .accent{
+      color:var(--primary);
+    }
+
+    /* package card */
+    .package-card{
+      border:1px solid #dfe3ea;
+      border-radius:16px;
+      overflow:hidden;
+      background:#fff;
+      height:100%;
+      transition:.35s ease;
+      box-shadow:0 8px 24px rgba(16,24,40,.04);
+    }
+
+    .package-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 22px 50px rgba(16,24,40,.10);
+    }
+
+    .package-img-wrap{
+      position:relative;
+      height:245px;
+      overflow:hidden;
+    }
+
+    .package-img-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.5s ease;
+    }
+
+    .package-card:hover .package-img-wrap img{
+      transform:scale(1.06);
+    }
+
+    .deal-badge{
+      position:absolute;
+      top:14px;
+      left:14px;
+      background:#ef4444;
+      color:#fff;
+      font-size:14px;
+      font-weight:600;
+      padding:8px 14px;
+      border-radius:8px;
+      z-index:2;
+    }
+
+    .duration-badge{
+      position:absolute;
+      left:14px;
+      bottom:14px;
+      background:#fff;
+      color:#111827;
+      font-size:14px;
+      font-weight:600;
+      padding:7px 14px;
+      border-radius:8px;
+      z-index:2;
+      box-shadow:0 8px 18px rgba(0,0,0,.08);
+    }
+
+    .package-body{
+      padding:24px 24px 22px;
+    }
+
+    .title-price-row{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:flex-start;
+      margin-bottom:18px;
+    }
+
+    .package-title{
+      font-size:22px;
+      font-weight:800;
+      line-height:1.35;
+      margin:0;
+      flex:1;
+    }
+
+    .price-box{
+      text-align:right;
+      flex-shrink:0;
+    }
+
+    .price{
+      font-size:22px;
+      font-weight:800;
+      color:#ef4444;
+      line-height:1;
+      display:block;
+    }
+
+    .gst-note{
+      font-size:14px;
+      color:#667085;
+    }
+
+    .icon-row{
+      display:flex;
+      gap:22px;
+      align-items:center;
+      font-size:28px;
+      margin-bottom:20px;
+      padding-bottom:18px;
+      border-bottom:1px solid var(--border);
+    }
+
+    .icon-row i{
+      color:var(--primary);
+    }
+
+    .icon-row i.gray{
+      color:#6b7280;
+    }
+
+    .inclusion-title{
+      font-size:18px;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+
+    .inclusion-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .inclusion-list li{
+      position:relative;
+      padding-left:18px;
+      color:#475467;
+      font-size:15px;
+      line-height:1.75;
+      margin-bottom:2px;
+    }
+
+    .inclusion-list li::before{
+      content:"✓";
+      position:absolute;
+      left:0;
+      top:0;
+      color:#16a34a;
+      font-weight:700;
+    }
+
+    .more-text{
+      display:none;
+      margin-top:6px;
+    }
+
+    .toggle-more{
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      color:#0f3fe0;
+      font-weight:600;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:8px;
+    }
+
+    .package-footer{
+      padding:0 24px 24px;
+      margin-top:12px;
+    }
+
+    .cta-btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      min-height:50px;
+      border:none;
+      border-radius:8px;
+      color:#fff;
+      font-weight:800;
+      font-size:17px;
+      background:var(--gradient);
+      transition:.3s ease;
+    }
+
+    .cta-btn:hover{
+      color:#fff;
+      filter:brightness(.96);
+      transform:translateY(-1px);
+    }
+
+    /* responsive */
+    @media (max-width:1199px){
+      .hero-form .form-col{
+        border-right:none;
+        border-bottom:1px solid #eee;
+      }
+
+      .hero-form .btn-submit{
+        border-radius:0;
+      }
+    }
+
+    @media (max-width:991px){
+      .hero-banner{
+        min-height:500px;
+        padding:45px 0;
+      }
+
+      .section-title{
+        font-size:34px;
+      }
+
+      .why-title{
+        margin-bottom:18px;
+      }
+    }
+
+    @media (max-width:767px){
+      .hero-title{
+        margin-bottom:12px;
+      }
+
+      .quote-label{
+        text-align:center;
+      }
+
+      .why-title{
+        text-align:center;
+        font-size:26px;
+      }
+
+      .section-space{
+        padding:50px 0;
+      }
+
+      .package-img-wrap{
+        height:220px;
+      }
+
+      .title-price-row{
+        flex-direction:column;
+        gap:10px;
+      }
+
+      .price-box{
+        text-align:left;
+      }
+    }
+    .package-img-link{
+  display:block;
+  height:100%;
+}
+
+.package-title-link{
+  color:#111827;
+  text-decoration:none;
+  transition:.25s ease;
+}
+
+.package-title-link:hover{
+  color:#1457ff;
+}
+
+.quote-modal .modal-dialog{
+  max-width:720px;
+}
+
+.quote-modal-content{
+  border:none;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 25px 70px rgba(0,0,0,.22);
+}
+
+.quote-modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 22px;
+  border-bottom:1px solid #ececec;
+}
+
+.quote-modal-title{
+  margin:0;
+  font-size:26px;
+  font-weight:500;
+  color:#1f2937;
+}
+
+.quote-close-btn{
+  width:44px;
+  height:44px;
+  border:none;
+  background:none;
+  color:#8b8b8b;
+  font-size:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+.quote-close-btn:hover{
+  color:#111;
+}
+
+.quote-modal-body{
+  padding:26px 22px 24px;
+  background:#fff;
+}
+
+.quote-field{
+  position:relative;
+  display:flex;
+  align-items:center;
+  border:1px solid #d7dbe2;
+  border-radius:7px;
+  min-height:62px;
+  margin-bottom:20px;
+  background:#fff;
+}
+
+.quote-icon{
+  width:58px;
+  min-width:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  color:#222;
+}
+
+.quote-field .form-control,
+.quote-field .form-select{
+  border:none;
+  box-shadow:none !important;
+  min-height:60px;
+  font-size:18px;
+  color:#475467;
+  padding-left:0;
+  padding-right:16px;
+  background:transparent;
+}
+
+.quote-phone-row{
+  display:grid;
+  grid-template-columns:155px 1fr;
+  gap:0;
+  margin-bottom:20px;
+}
+
+.quote-code-field{
+  margin-bottom:0;
+  border-top-right-radius:0;
+  border-bottom-right-radius:0;
+}
+
+.quote-phone-row .quote-field:last-child{
+  margin-bottom:0;
+  border-left:none;
+  border-top-left-radius:0;
+  border-bottom-left-radius:0;
+}
+
+.quote-submit-btn{
+  width:100%;
+  height:62px;
+  border:none;
+  border-radius:7px;
+  font-size:20px;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(90deg,#f59e0b 0%, #ff5b61 100%);
+  transition:.25s ease;
+}
+
+.quote-submit-btn:hover{
+  filter:brightness(.97);
+}
+
+@media (max-width: 767px){
+  .quote-phone-row{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .quote-code-field{
+    border-radius:7px;
+  }
+
+  .quote-phone-row .quote-field:last-child{
+    border-left:1px solid #d7dbe2;
+    border-radius:7px;
+  }
+
+  .quote-modal-title{
+    font-size:22px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <div class="container">
+        <h1 class="hero-title">Himachal Tour Packages</h1>
+
+        <div class="quote-form-wrap">
+          <span class="quote-label">Get Free Quote</span>
+
+          <form class="hero-form">
+            <div class="row g-0">
+              <div class="col-xl-3 col-md-6">
+                <div class="form-col">
+                  <i class="bi bi-person"></i>
+                  <input type="text" class="form-control" placeholder="Name">
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-md-6">
+                <div class="form-col">
+                  <i class="bi bi-envelope"></i>
+                  <input type="email" class="form-control" placeholder="Email">
+                </div>
+              </div>
+
+              <div class="col-xl-1 col-md-3">
+                <div class="form-col">
+                  <i class="bi bi-telephone"></i>
+                  <select class="form-select">
+                    <option>+91</option>
+                    <option>+1</option>
+                    <option>+44</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-md-5">
+                <div class="form-col">
+                  <input type="text" class="form-control" placeholder="Phone">
+                </div>
+              </div>
+
+              <div class="col-xl-2 col-md-4">
+                <button type="submit" class="btn-submit">Submit</button>
+              </div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <ul class="custom-breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li class="separator">/</li>
+        <li><a href="holiday-offers.html">Holidays Offers</a></li>
+        <li class="separator">/</li>
+        <li>Himachal</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WHY CHOOSE -->
+  <section class="section-space">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+
+        <div class="col-lg-2">
+          <h2 class="why-title">
+            Why choose<br>
+            <span class="accent">SastaSafar?</span>
+          </h2>
+        </div>
+
+        <div class="col-lg-10">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3 col-xl">
+              <div class="why-card">
+                <div class="why-icon"><i class="bi bi-airplane"></i></div>
+                <h6>ALL INCLUSIVE<br>RATES</h6>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 col-xl">
+              <div class="why-card">
+                <div class="why-icon"><i class="bi bi-tag"></i></div>
+                <h6>EXCITING<br>DEALS</h6>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 col-xl">
+              <div class="why-card">
+                <div class="why-icon"><i class="bi bi-headset"></i></div>
+                <h6>24/7<br>SUPPORT</h6>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 col-xl">
+              <div class="why-card">
+                <div class="why-icon"><i class="bi bi-fork-knife"></i></div>
+                <h6>AUTHENTIC<br>FOOD</h6>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 col-xl">
+              <div class="why-card">
+                <div class="why-icon"><i class="bi bi-bed"></i></div>
+                <h6>CLEAN HOTEL<br>ROOMS</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP SELLING PACKAGES -->
+  <section class="pb-5">
+    <div class="container">
+      <h2 class="section-title">
+        <span class="accent">Top Selling</span> Himachal Packages
+      </h2>
+
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+        <div class="package-card">
+            <div class="package-img-wrap">
+            <span class="deal-badge">Special Deal</span>
+            <span class="duration-badge">03N/04D</span>
+
+            <!-- Image clickable -->
+            <a href="splendid-shimla-details.html" class="package-img-link">
+                <img src="images/shimla-package.jpg" alt="Splendid Shimla">
+            </a>
+            </div>
+
+            <div class="package-body">
+            <div class="title-price-row">
+                <h3 class="package-title">
+                <a href="splendid-shimla-details.html" class="package-title-link">
+                    Splendid Shimla
+                </a>
+                </h3>
+
+                <div class="price-box">
+                <span class="price">₹7000</span>
+                <span class="gst-note">gst excluded</span>
+                </div>
+            </div>
+
+            <div class="icon-row">
+                <i class="bi bi-airplane-engines gray"></i>
+                <i class="bi bi-building"></i>
+                <i class="bi bi-fork-knife"></i>
+                <i class="bi bi-car-front"></i>
+                <i class="bi bi-camera"></i>
+            </div>
+
+            <div class="inclusion-title">Inclusion:</div>
+            <ul class="inclusion-list">
+                <li>Accommodation in Shimla with 2 Breakfast & 2 Dinner</li>
+                <li>Welcome drink on arrival, individual car for sightseeing</li>
+                <li>Pick up & drop facility in Shimla</li>
+                <li>1 Day local Shimla sightseeing</li>
+            </ul>
+
+            <div class="more-text">
+                <ul class="inclusion-list">
+                <li>Kufri excursion included</li>
+                <li>All transfers by private cab</li>
+                </ul>
+            </div>
+
+            <span class="toggle-more">
+                <i class="bi bi-chevron-down"></i> More
+            </span>
+            </div>
+
+            <div class="package-footer">
+            <button type="button"
+                    class="cta-btn open-quote-modal"
+                    data-bs-toggle="modal"
+                    data-bs-target="#quoteModal"
+                    data-package="Splendid Shimla">
+                GET FREE QUOTE
+            </button>
+            </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- Quote Modal -->
+<div class="modal fade quote-modal" id="quoteModal" tabindex="-1" aria-labelledby="quoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content quote-modal-content">
+      <div class="quote-modal-header">
+        <h3 class="quote-modal-title" id="quoteModalLabel">Get Free Quote</h3>
+        <button type="button" class="quote-close-btn" data-bs-dismiss="modal" aria-label="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="quote-modal-body">
+        <form id="quoteForm">
+          <input type="hidden" id="selectedPackage" name="selectedPackage">
+
+          <div class="quote-field">
+            <span class="quote-icon"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" name="name" placeholder="Name" required>
+          </div>
+
+          <div class="quote-field">
+            <span class="quote-icon"><i class="bi bi-envelope"></i></span>
+            <input type="email" class="form-control" name="email" placeholder="Email" required>
+          </div>
+
+          <div class="quote-phone-row">
+            <div class="quote-field quote-code-field">
+              <span class="quote-icon"><i class="bi bi-telephone"></i></span>
+              <select class="form-select" name="countryCode">
+                <option value="+91">+91</option>
+                <option value="+1">+1</option>
+                <option value="+44">+44</option>
+              </select>
+            </div>
+
+            <div class="quote-field">
+              <input type="text" class="form-control" name="phone" placeholder="Phone" required>
+            </div>
+          </div>
+
+          <button type="submit" class="quote-submit-btn">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+  <script>
+    document.querySelectorAll('.toggle-more').forEach(function(toggle){
+      toggle.addEventListener('click', function(){
+        const moreText = this.previousElementSibling;
+        const icon = this.querySelector('i');
+
+        if(moreText.style.display === 'block'){
+          moreText.style.display = 'none';
+          this.innerHTML = '<i class="bi bi-chevron-down"></i> More';
+        } else {
+          moreText.style.display = 'block';
+          this.innerHTML = '<i class="bi bi-chevron-up"></i> Less';
+        }
+      });
+    });
+  </script>
+  <script>
+  document.querySelectorAll('.open-quote-modal').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var packageName = this.getAttribute('data-package') || '';
+      document.getElementById('selectedPackage').value = packageName;
+    });
+  });
+
+  document.getElementById('quoteForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const packageName = document.getElementById('selectedPackage').value;
+    const name = this.querySelector('[name="name"]').value;
+    const email = this.querySelector('[name="email"]').value;
+    const code = this.querySelector('[name="countryCode"]').value;
+    const phone = this.querySelector('[name="phone"]').value;
+
+    console.log({
+      package: packageName,
+      name: name,
+      email: email,
+      phone: code + phone
+    });
+
+    alert('Quote request submitted for: ' + packageName);
+
+    const modalEl = document.getElementById('quoteModal');
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    modal.hide();
+
+    this.reset();
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
